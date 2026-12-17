@@ -4,6 +4,8 @@
 
 While comparing two vLLM model runners on Ascend, I noticed that Kimi-K3 accepted every DSpark draft token in one V1 run. I checked the reasoning and answer streams separately. All 1,319 requests had the same pattern: 1,024 exclamation marks in the reasoning stream and an empty final answer.
 
+[![Every draft token accepted, zero correct answers](media/acceptance.gif)](media/walkthrough.mp4)
+
 [中文说明](README.zh.md) · [Methods and data](METHODS.md) · [Upstream test tooling](https://github.com/vllm-project/vllm-ascend/pull/21282)
 
 [![▶ Watch the rank swap: ID 11 and 316 trade places — 50-second walkthrough](media/fork.gif)](media/walkthrough.mp4)
@@ -40,6 +42,8 @@ In a separate greedy chat evaluation, each configuration answered the same 1,983
 | MATH-500 | 370 → 362 | 19 / 11 | 35.22 → 12.42 | 2.84× | 0.201 |
 
 MATH-500 lost eight correct answers **on net**. The [paired outcomes](data/paired_tasks.csv) show 30 changes of correctness: 19 questions went from right to wrong and 11 went the other way. None of the three tests establishes equivalence.
+
+[![Median end-to-end speedup across three tasks](media/latency.gif)](media/walkthrough.mp4)
 
 ## Was V2 faster than V1?
 

@@ -6,6 +6,8 @@
 
 在昇腾上对比两个 vLLM Model Runner 时，我发现 V1 有一组结果很反常：Kimi-K3 接受了 DSpark 提议的全部草稿 Token。我把推理和答案两个通道拆开看，发现每道题的推理文本都是连续 1,024 个 `!`，最终答案一片空白。
 
+[![草稿全部被接受，却没有一道题答对](media/acceptance.gif)](media/walkthrough.mp4)
+
 [![▶ 观看排名互换动画：ID 11 与 316 交换位置——50 秒短片](media/fork.gif)](media/walkthrough.mp4)
 
 ▶ [观看完整 50 秒短片](media/walkthrough.mp4)
@@ -32,7 +34,7 @@ python3 -m unittest -v
 
 ## 请求变快，答对的题变了吗？
 
-![V2 请求耗时中位数之比](media/latency.png)
+[![V2 请求耗时中位数之比](media/latency.gif)](media/walkthrough.mp4)
 
 独立的 Chat 基准包含三种配置，共 5,949 条响应。下表中的变化仅指 V2 关闭 → 开启 DSpark，并发 8，贪心解码。加速比为两组请求端到端耗时中位数之比。
 
