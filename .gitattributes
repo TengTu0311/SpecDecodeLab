@@ -1,0 +1,5 @@
+* text=auto eol=lf
+# Keep measured files byte-identical to SHA256SUMS.
+data/** -text
+*.png binary
+*.mp4 binary
