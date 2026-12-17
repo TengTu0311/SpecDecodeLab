@@ -1,10 +1,14 @@
 # SpecDecodeLab｜投机解码的可靠性评测
 
-[English](README.md) · [50 秒短片](media/walkthrough.mp4) · [实验方法与数据字典](METHODS.md)
+[English](README.md) · [实验方法与数据字典](METHODS.md)
 
 **草稿接受率 100%，为什么 GSM8K 的 1,319 题全错了？**
 
 在昇腾上对比两个 vLLM Model Runner 时，我发现 V1 有一组结果很反常：Kimi-K3 接受了 DSpark 提议的全部草稿 Token。我把推理和答案两个通道拆开看，发现每道题的推理文本都是连续 1,024 个 `!`，最终答案一片空白。
+
+[![▶ 观看排名互换动画：ID 11 与 316 交换位置——50 秒短片](media/fork.gif)](media/walkthrough.mp4)
+
+▶ [观看完整 50 秒短片](media/walkthrough.mp4)
 
 我保留了 V1/V2 的性能测量，另在 V2 上开关 DSpark，分别检查逐 Token 行为与任务结果。三组实验回答不同的问题。
 

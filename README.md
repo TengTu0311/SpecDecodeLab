@@ -4,9 +4,11 @@
 
 While comparing two vLLM model runners on Ascend, I noticed that Kimi-K3 accepted every DSpark draft token in one V1 run. I checked the reasoning and answer streams separately. All 1,319 requests had the same pattern: 1,024 exclamation marks in the reasoning stream and an empty final answer.
 
-[50-second walkthrough](media/walkthrough.mp4) · [中文说明](README.zh.md) · [Methods and data](METHODS.md) · [Upstream test tooling](https://github.com/vllm-project/vllm-ascend/pull/21282)
+[中文说明](README.zh.md) · [Methods and data](METHODS.md) · [Upstream test tooling](https://github.com/vllm-project/vllm-ascend/pull/21282)
 
-[![V1 on GSM8K: every proposed token accepted, zero correct answers](media/acceptance.png)](media/walkthrough.mp4)
+[![▶ Watch the rank swap: ID 11 and 316 trade places — 50-second walkthrough](media/fork.gif)](media/walkthrough.mp4)
+
+▶ [Watch the full 50-second walkthrough](media/walkthrough.mp4)
 
 That result led me to run two more experiments on **V2 with DSpark off and on**. Where do the token choices first diverge? And which questions change from right to wrong?
 

@@ -2,4 +2,5 @@
 # Keep measured files byte-identical to SHA256SUMS.
 data/** -text
 *.png binary
+*.gif binary
 *.mp4 binary
